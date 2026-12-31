@@ -63,14 +63,24 @@ def test_mixed_work_permit_question_goes_to_the_person():
     "We are unable to sponsor visas for this role.",
     "Must be a U.S. citizen.",
     "An active Secret clearance is required.",
+    "Must be authorized to work in the U.S. without employer sponsorship now or in the future.",
+    "This position is not eligible for visa sponsorship.",
+    "Applicant must be a (i) U.S. citizen or national, (ii) U.S. lawful, permanent resident",
+    "Ability to obtain and maintain required program clearance - TS/SCI w/ Poly",
 ])
 def test_ineligible_jobs_are_caught(text):
     ok, why = eligibility.check({"title": "Engineer", "description": text})
     assert not ok and why
 
 
-def test_ordinary_job_is_kept():
-    assert eligibility.check({"title": "Engineer", "description": "Build APIs in Python. Visa sponsorship is available."})[0]
+@pytest.mark.parametrize("text", [
+    "Build APIs in Python. Visa sponsorship is available.",
+    "We will consider candidates who require current or future visa sponsorship.",
+    "Does this position require a security clearance? No",
+    "We do not discriminate on the basis of citizenship or veteran status.",
+])
+def test_ordinary_job_is_kept(text):
+    assert eligibility.check({"title": "Engineer", "description": text})[0]
 
 
 # ---- hard rules on top of the local model's score

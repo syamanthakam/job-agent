@@ -17,7 +17,7 @@ RULES = [
         re.I)),
     ("doesn't sponsor visas", re.compile(r"\bno\s+(?:visa\s+|immigration\s+|h-?1b\s+)?sponsorship", re.I)),
     ("doesn't sponsor visas", re.compile(r"sponsorship\s+(?:is\s+|will\s+)?not\s+(?:be\s+)?(?:available|provided|offered|possible)", re.I)),
-    ("doesn't sponsor visas", re.compile(r"without\s+(?:the\s+need\s+for\s+)?(?:current\s+or\s+future\s+|future\s+)?(?:visa\s+|employment\s+)?sponsorship", re.I)),
+    ("doesn't sponsor visas", re.compile(r"without\s+(?:the\s+need\s+for\s+)?(?:current\s+or\s+future\s+|future\s+)?(?:visa\s+|employment\s+|employer\s+|company\s+)?sponsorship", re.I)),
     ("US citizenship required", re.compile(r"(?:must|required to)\s+be\s+(?:a\s+)?u\.?\s?s\.?\s+citizen", re.I)),
     ("US citizenship required", re.compile(r"u\.?\s?s\.?\s+citizenship\s+(?:is\s+)?(?:required|needed|mandatory)", re.I)),
     ("US citizenship required", re.compile(r"(?:requires?|requirement)\s+(?:of\s+)?(?:united\s+states|u\.?\s?s\.?)\s+citizenship", re.I)),
@@ -30,6 +30,10 @@ RULES = [
     ("security clearance", re.compile(r"(?:secret|ts/sci|ts|sci|dod)\s+(?:security\s+)?clearance\b(?!\s+(?:is\s+)?not)", re.I)),
     ("security clearance", re.compile(r"\b(?:current|active|ci|full[- ]scope|lifestyle)\s+(?:ci\s+)?polygraph", re.I)),
     ("export control (US persons only)", re.compile(r"\bU\.?S\.?\s+persons?\b.{0,80}(?:itar|ear|export)|(?:itar|export control).{0,120}\bU\.?S\.?\s+persons?\b", re.I | re.S)),
+    ("doesn't sponsor visas", re.compile(r"not\s+eligible\s+for\s+(?:\w+\s+){0,2}sponsorship", re.I)),
+    ("US citizen or green card only", re.compile(r"must\s+be\s+(?:an?\s+)?\(i\)\s*(?:an?\s+)?u\.?\s?s\.?\s+citizen", re.I)),
+    ("security clearance", re.compile(r"obtain\s+(?:and|or|and/or)\s+maintain\b[^.\n]{0,40}\bclearance", re.I)),
+    ("security clearance", re.compile(r"\bts/sci\s*\(?\s*(?:w/|with)\s*(?:a\s+)?poly", re.I)),
 ]
 
 
