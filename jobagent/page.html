@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job applications</title>
+<style>
+:root{--bg:#eceff1;--card:#fff;--ink:#17212b;--soft:#55636f;--line:#d3dade;--go:#17603f;--goink:#fff;--warn:#8a4b08;--warnbg:#fdf1de;--link:#1b5a9c;--field:#f7f9fa;
+color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#12181d;--card:#1b232a;--ink:#e7edf1;--soft:#a3b1bb;--line:#33404a;--go:#7fd3a8;--goink:#0c2318;--warn:#f3c078;--warnbg:#33260f;--link:#8fc0f2;--field:#141b20}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:auto;padding:10px 20px;display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+nav button{border:0;background:none;padding:6px 10px;color:var(--soft)}
+nav button[aria-pressed=true]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink);border-radius:0}
+button{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--soft)}
+button.go{background:var(--go);border-color:var(--go);color:var(--goink);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+a{color:var(--link)}
+main{max-width:1120px;margin:auto;padding:20px 20px 260px}
+.lead{color:var(--soft);margin:0 0 16px;max-width:70ch}
+.lead button{margin-top:10px;display:block}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:24px;scroll-margin-top:70px}
+.top{padding:20px 24px 14px;display:flex;gap:20px;justify-content:space-between}
+h2{font-size:22px;line-height:1.25;margin:0}
+.co{font-weight:600;margin:0 0 2px}
+.meta{color:var(--soft);margin:6px 0 0;font-size:15px}
+.fit{text-align:right;white-space:nowrap;color:var(--soft);font-size:14px}
+.fit b{display:block;font-size:28px;line-height:1.1;color:var(--ink);font-variant-numeric:tabular-nums}
+.body{padding:0 24px 16px}
+.body p{margin:0 0 10px;max-width:80ch}
+.note{background:var(--warnbg);color:var(--warn);border-radius:6px;padding:10px 14px;margin:0 0 14px}
+.note ul{margin:6px 0 0;padding-left:20px}
+.docs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:4px 0 14px}
+.docs h3,.edit h3{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;font-weight:600}
+.docs h3 a{font-weight:400}
+.paper{background:#fff;color:#111;border:1px solid var(--line);height:520px;overflow:auto;border-radius:4px}
+.paper iframe{border:0;width:816px;height:1056px;transform-origin:0 0;display:block}
+.paper.letter{padding:28px 32px;white-space:pre-wrap;font:14.5px/1.55 Calibri,"Segoe UI",sans-serif}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+details .txt{white-space:pre-wrap;max-width:80ch;margin-top:8px;overflow-wrap:anywhere}
+.acts{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);border-radius:0 0 10px 10px;padding:12px 24px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.acts span{color:var(--soft);font-size:14px;margin-left:auto}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:14px 20px;flex-wrap:wrap}
+.row>div:first-child{flex:1;min-width:240px}
+.row .meta{margin:0}
+.rowx{padding:0 20px 16px}
+.edit label{display:block;font-size:14px;color:var(--soft);margin:0 0 10px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:6px;padding:8px 10px;display:block;margin-top:2px}
+textarea{resize:vertical;min-height:70px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0 0 8px;padding:12px 0 0}
+#work{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--card);border-top:2px solid var(--ink);box-shadow:0 -6px 24px #0003}
+#work>div{max-width:1120px;margin:auto;padding:14px 20px;max-height:62vh;overflow:auto}
+#work .line{color:var(--soft);margin:2px 0 0;font-size:15px;overflow-wrap:anywhere}
+#work h2{font-size:18px}
+#work pre{white-space:pre-wrap;font:14.5px/1.5 "Segoe UI",sans-serif;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:12px;max-height:32vh;overflow:auto;overflow-wrap:anywhere}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.opts input{flex:1;min-width:220px;margin:0}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--card);padding:10px 16px;border-radius:6px;z-index:20;max-width:90vw}
+[hidden]{display:none!important}
+@media (max-width:820px){.docs{grid-template-columns:minmax(0,1fr)}.bar h1{flex:1}nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto}nav button{white-space:nowrap}.grid{grid-template-columns:1fr 1fr}.top,.body,.acts{padding-left:16px;padding-right:16px}.acts span{margin:0}}
+</style>
+</head>
+<body>
+<header><div class="bar"><h1>Job applications</h1><nav id="tabs" aria-label="Lists"></nav><button id="find">Find new jobs</button></div></header>
+<main><p class="lead" id="lead"></p><div id="list"></div></main>
+<section id="work" aria-live="polite" hidden><div></div></section>
+<div id="toast" role="status" hidden></div>
+<script>
+const TOKEN = "__TOKEN__";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TABS = [["ready","Ready to approve"],["review","Needs a look"],["text","Needs job text"],["queue","Up next"],["sent","Sent"],["skipped","Skipped"]];
+const LEAD = {
+  ready: "Claude has checked these. Approve starts the application: the agent fills in the form, then shows you every answer. It only goes out when you press Submit.",
+  review: "Claude flagged something in these. Edit them, ask for a new draft, or approve them as they are.",
+  text: "The agent couldn't read these job pages, so it hasn't written anything for them. It can open each page again in a visible window, or you can paste the job description.",
+  queue: "Good matches with no resume yet. The nightly run writes the best five each night.",
+  sent: "Applications that were sent, or that you stopped at the last step.",
+  skipped: "Jobs you skipped."};
+const EMPTY = {ready:"Nothing is waiting for you.",review:"Nothing here needs a look.",text:"Every job has its description.",queue:"No matches are waiting for a resume.",sent:"Nothing has been sent yet.",skipped:"You haven't skipped any."};
+let data = null, tab = "ready", editing = new Set(), sigs = {}, workSig = "", down = false;
+
+function toast(m) { const t = $("#toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 5000); }
+async function post(body) {
+  try {
+    const r = await (await fetch("/api/act", {method:"POST", headers:{"X-Token":TOKEN,"Content-Type":"application/json"}, body:JSON.stringify(body)})).json();
+    if (!r.ok) toast(r.error || "That didn't work."); await refresh(); return r.ok;
+  } catch (e) { toast("The job agent window is closed. Open 'Approve jobs' again."); return false; }
+}
+const q = id => encodeURIComponent(id);
+const busy = id => { const w = data.work; if (w.now && w.now.id === id) return "now"; return w.queue.some(t => t.id === id) ? "queued" : ""; };
+
+function meta(c) { return [c.location, c.salary, c.posted && "posted " + c.posted].filter(Boolean).map(esc).join(" · ") + (c.url ? ` · <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Open posting</a>` : ""); }
+
+function fullCard(c) {
+  const b = busy(c.id), bad = !c.ok || !c.letter_ok;
+  const issues = bad || c.edited ? (c.issues || []) : [];
+  return `<div class="top"><div><p class="co">${esc(c.company)}</p><h2>${esc(c.title)}</h2><p class="meta">${meta(c)}</p></div>
+   <div class="fit"><b>${c.fit ?? "?"}</b>fit out of 100</div></div>
+  <div class="body">
+   ${c.problem ? `<div class="note">${esc(c.problem)}</div>` : ""}
+   ${bad ? `<div class="note"><b>Claude hasn't approved ${c.ok ? "the cover letter" : "this"}.</b> ${esc(c.ok ? "" : c.review)}${issues.length ? "<ul>" + issues.map(i => `<li>${esc(i.problem)}${i.fix ? " <b>Fix:</b> " + esc(i.fix) : ""}</li>`).join("") + "</ul>" : ""}</div>` : ""}
+   ${c.pages > 1 ? `<div class="note">The resume runs to ${c.pages} pages. Shorten it in Edit.</div>` : ""}
+   ${c.why && c.why.length ? `<p><b>Why it fits:</b> ${esc(c.why.join(" "))}</p>` : ""}
+   ${c.gaps && c.gaps.length ? `<p><b>Gaps:</b> ${esc(c.gaps.join("; "))}</p>` : ""}
+   ${c.drafted ? `<div class="docs"><div><h3>Resume <a href="/pdf?id=${q(c.id)}" target="_blank">Open PDF</a></h3><div class="paper"><iframe loading="lazy" sandbox="" title="Resume for ${esc(c.company)}" src="/resume?id=${q(c.id)}&v=${c.version}"></iframe></div></div>
+    <div><h3>Cover letter <a href="/pdf?kind=letter&id=${q(c.id)}" target="_blank">Open PDF</a></h3><div class="paper letter" tabindex="0">${esc(c.letter)}</div></div></div>` : ""}
+   <details data-desc><summary>Job description</summary><div class="txt">Loading…</div></details>
+   ${c.keywords ? `<details><summary>Skills this job names</summary><div class="txt">${esc(c.keywords)}</div></details>` : ""}
+   ${!bad && c.review ? `<details><summary>Claude's check</summary><div class="txt">${esc(c.review)}</div></details>` : ""}
+   <details><summary>Ask Claude for a new draft</summary><label class="meta">What should change? <textarea data-note placeholder="For example: lead with the backend internship and shorten the letter"></textarea></label><div class="opts"><button data-a="draft" ${b ? "disabled" : ""}>Write a new draft</button></div></details>
+  </div>
+  <div class="acts">${b === "queued" ? `<button data-a="unqueue">Take out of the queue</button><span>Waiting its turn</span>` : b ? `<span style="margin:0">Working on this one now</span>` :
+   `<button class="go" data-a="approve" data-bad="${c.ok ? "" : 1}">${c.ok ? "Approve" : "Approve anyway"}</button><button data-a="edit">Edit</button><button data-a="drop">Skip</button><span>${c.auto ? "The agent fills in this form" : "You fill in this site's form; the agent opens it"}</span>`}</div>`;
+}
+function rowCard(c) {
+  const b = busy(c.id); let acts = "", extra = "";
+  if (tab === "text") { acts = `<button data-a="read">Open and read it</button><button data-a="paste">Paste the text</button><button data-a="drop">Skip</button>`;
+    extra = `<div class="rowx" data-paste hidden><label class="meta">Job description<textarea rows="8" data-text></textarea></label><div class="opts"><button class="go" data-a="text">Use this text</button></div></div>`; }
+  if (tab === "queue") acts = `<button data-a="draft">Write resume and letter</button><button data-a="drop">Skip</button>`;
+  if (tab === "sent" && c.status === "not submitted") acts = `<button data-a="retry">Put it back</button>`;
+  if (tab === "skipped") acts = `<button data-a="restore">Put it back</button>`;
+  const why = tab === "text" ? (c.has_text ? "Text read, waiting to be scored" : c.read_problem === "blocked" ? "The site showed a security check" : "The page came back empty") : tab === "sent" ? c.status + (c.applied_at ? " on " + c.applied_at : "") : c.fit != null ? "Fit " + c.fit : "";
+  return `<div class="row"><div><b>${esc(c.title)}</b>, ${esc(c.company)}<p class="meta">${esc(why)}${why ? " · " : ""}${meta(c)}</p>${c.problem ? `<p class="meta">${esc(c.problem)}</p>` : ""}</div><div class="opts" style="margin:0">${b ? (b === "now" ? "Working on it" : "Waiting its turn") : acts}</div></div>${extra}`;
+}
+
+function editor(c, r, letter) {
+  const inp = (k, v, l) => `<label>${l}<input type="text" data-k="${k}" value="${esc(v)}"></label>`;
+  const area = (k, v, l, n) => `<label>${l}<textarea data-k="${k}" rows="${n}">${esc(v)}</textarea></label>`;
+  const set = (name, list, f) => (list || []).map(e => `<fieldset data-set="${name}">${f(e)}</fieldset>`).join("");
+  const J = a => (a || []).join("\n");
+  return `<div class="top"><div><p class="co">${esc(c.company)}</p><h2>Edit: ${esc(c.title)}</h2><p class="meta">Clear every box in an entry to remove it. One bullet per line.</p></div></div>
+  <div class="body edit"><h3>Resume</h3>${area("summary", r.summary, "Summary", 3)}
+  ${set("education", r.education, e => `<div class="grid">${inp("school",e.school,"School")}${inp("degree",e.degree,"Degree")}${inp("location",e.location,"Location")}${inp("dates",e.dates,"Dates")}</div>${area("details",J(e.details),"Details",2)}`)}
+  ${set("experience", r.experience, e => `<div class="grid">${inp("title",e.title,"Job title")}${inp("org",e.org,"Company")}${inp("location",e.location,"Location")}${inp("dates",e.dates,"Dates")}</div>${area("bullets",J(e.bullets),"Bullets",4)}`)}
+  ${set("projects", r.projects, e => `<div class="grid">${inp("name",e.name,"Project")}${inp("tech",e.tech,"Tools")}${inp("dates",e.dates,"Dates")}${inp("link",e.link,"Link")}</div>${area("bullets",J(e.bullets),"Bullets",3)}`)}
+  ${set("skills", r.skills, e => `${inp("category",e.category,"Skill group")}${area("items",(e.items||[]).join(", "),"Skills, separated by commas",2)}`)}
+  ${area("certifications", J(r.certifications), "Certifications, one per line", 2)}
+  <fieldset><h3>Cover letter</h3><label>Full text, with greeting and sign-off<textarea data-k="letter" rows="18">${esc(letter)}</textarea></label></fieldset></div>
+  <div class="acts"><button class="go" data-a="saveapprove">Save and approve</button><button data-a="save">Save</button><button data-a="cancel">Cancel</button><span>Claude checks your changes but never rewrites them</span></div>`;
+}
+function collect(el) {
+  const L = s => s.split("\n").map(x => x.replace(/^[\s•*-]+/, "").trim()).filter(Boolean), v = (r, k) => $(`[data-k="${k}"]`, r).value;
+  const g = (name, ks, lk, sp) => [...el.querySelectorAll(`[data-set="${name}"]`)].map(f => ({...Object.fromEntries(ks.map(k => [k, v(f, k)])), [lk]: (sp || L)(v(f, lk))}));
+  return {resume: {summary: v(el,"summary"), education: g("education",["school","degree","location","dates"],"details"), experience: g("experience",["title","org","location","dates"],"bullets"),
+    projects: g("projects",["name","tech","dates","link"],"bullets"), skills: g("skills",["category"],"items", s => s.split(",").map(x => x.trim()).filter(Boolean)), certifications: L(v(el,"certifications"))}, letter: v(el,"letter")};
+}
+
+function fitPapers() { document.querySelectorAll(".paper iframe").forEach(f => { const s = (f.parentElement.clientWidth) / 816; f.style.transform = `scale(${s})`; f.style.marginBottom = `${1056 * (s - 1)}px`; }); }
+
+function render() {
+  const g = data.groups;
+  const tabs = TABS.map(([k, l]) => `<button data-tab="${k}" aria-pressed="${k === tab}">${l} ${g[k].length}</button>`).join("");
+  if ($("#tabs").innerHTML !== tabs) $("#tabs").innerHTML = tabs;
+  const leadSig = tab + g[tab].length;
+  if ($("#lead").dataset.s !== leadSig) { $("#lead").dataset.s = leadSig;
+    $("#lead").innerHTML = esc(g[tab].length ? LEAD[tab] : EMPTY[tab]) + (tab === "text" && g.text.length ? `<button id="readall">Open and read all ${g.text.length}</button>` : ""); }
+  const list = $("#list"), full = tab === "ready" || tab === "review";
+  const ids = g[tab].map(c => c.id);
+  [...list.children].forEach(el => { if (!ids.includes(el.dataset.id) || el.dataset.tab !== tab) { el.remove(); delete sigs[el.dataset.id]; editing.delete(el.dataset.id); } });
+  g[tab].forEach((c, i) => {
+    let el = [...list.children].find(x => x.dataset.id === c.id);
+    const sig = JSON.stringify([c, busy(c.id)]);
+    if (!el) { el = document.createElement("article"); el.dataset.id = c.id; el.dataset.tab = tab; }
+    if (list.children[i] !== el) list.insertBefore(el, list.children[i] || null);
+    const typing = [...el.querySelectorAll("textarea")].some(t => t.value) || el.contains(document.activeElement) && document.activeElement.matches("textarea,input");
+    if (sigs[c.id] !== sig && !editing.has(c.id) && !(typing && sigs[c.id])) {
+      const open = [...el.querySelectorAll("details")].map(d => d.open);
+      el.innerHTML = full ? fullCard(c) : rowCard(c); sigs[c.id] = sig;
+      el.querySelectorAll("details").forEach((d, n) => { if (open[n]) d.open = true; });
+    }
+  });
+  fitPapers(); renderWork();
+}
+const FROM = {"answers.json":"your details","file":"attached","your saved answer":"your saved answer","you":"you answered","model":"written by Claude","cover letter":"your letter","not filled":"left empty","skip":"left empty"};
+const answers = t => t.split("\n").filter(l => !/^(Resume attached|Cover letter available):/.test(l)).map(l => l.replace(/^- /, "").replace(/\s*\[([^\]]+)\]$/, (m, k) => FROM[k] ? `   (${FROM[k]})` : m)).join("\n").trim();
+function renderWork() {
+  const w = data.work, box = $("#work"), sig = JSON.stringify([w.now, w.queue.length, w.question ? w.question.n : w.lines]);
+  if (sig === workSig) return; workSig = sig;
+  box.hidden = !w.now; if (!w.now) return;
+  const u = w.question; let h;
+  if (!u) h = `<b>${esc(w.now.label)}</b>${w.queue.length ? ` <span class="meta">(${w.queue.length} more waiting)</span>` : ""}<p class="line">${esc(w.lines[w.lines.length - 1] || "Starting…")}</p>`;
+  else if (u.kind === "submit") h = `<h2>Ready to ${esc(u.prompt)}</h2><p class="line">Claude checked the filled-in form. This is exactly what will be sent. <a href="/shot?id=${q(u.id)}" target="_blank">See the filled-in page</a></p><pre tabindex="0">${esc(answers(u.details))}</pre><div class="opts"><button class="go" data-v="yes">Submit application</button><button data-v="no">Don't send</button></div>`;
+  else { const last = w.lines.slice(-3).filter(l => !/^\d+\. /.test(l));
+    h = `<h2>${esc(u.details || u.prompt)}</h2><p class="line">${esc(u.details ? "The application asks this. Leave it blank to skip it." : last.join(" "))}</p>`;
+    if (u.kind === "yesno") h += `<div class="opts"><button data-v="yes">Yes</button><button data-v="no">No</button></div>`;
+    else if (u.kind === "continue") h += `<div class="opts"><button class="go" data-v="">Continue</button></div>`;
+    else h += `<div class="opts">${u.options.map(o => `<button data-v="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="opts"><input type="text" aria-label="Your answer"><button class="go" data-send>Answer</button><button data-v="">Leave blank</button></div>`; }
+  $("div", box).innerHTML = h;
+}
+async function refresh() {
+  try { data = await (await fetch("/api/state")).json(); if (down) { location.reload(); return; } render(); }
+  catch (e) { if (!down) { down = true; toast("The job agent window is closed. Open 'Approve jobs' again and this page will reconnect."); } }
+}
+
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.tab) { tab = b.dataset.tab; editing.clear(); sigs = {}; $("#list").innerHTML = ""; render(); scrollTo(0, 0); return; }
+  if (b.id === "find") { if (await post({action:"prepare"})) toast("Looking for new jobs. This takes a while."); return; }
+  if (b.id === "readall") { await post({action:"read_all"}); return; }
+  if (b.closest("#work")) { const n = data.work.question && data.work.question.n; if (!n) return;
+    b.disabled = true; await post({action:"answer", n, value: "send" in b.dataset ? $("#work input").value : b.dataset.v}); return; }
+  const el = b.closest("article"); if (!el) return; const id = el.dataset.id, a = b.dataset.a, c = data.groups[tab].find(x => x.id === id);
+  if (a === "edit") { const d = await (await fetch("/api/job?id=" + q(id))).json(); editing.add(id); el.innerHTML = editor(c, d.resume, d.letter); el.scrollIntoView(); return; }
+  if (a === "cancel") { editing.delete(id); delete sigs[id]; el.innerHTML = ""; render(); el.scrollIntoView(); return; }
+  if (a === "save" || a === "saveapprove") { const d = collect(el); b.disabled = true;
+    if (await post({action:"save", id, ...d, approve: a === "saveapprove"})) { editing.delete(id); delete sigs[id]; el.innerHTML = ""; render(); toast("Saved. Claude is checking your changes."); } else b.disabled = false; return; }
+  if (a === "approve") { if (b.dataset.bad && b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "Yes, use it as it is"; return; }
+    if (await post({action:"approve", id, anyway: !!b.dataset.bad})) toast("Approved. You'll see every answer before it's sent."); return; }
+  if (a === "paste") { const p = $("[data-paste]", el); p.hidden = !p.hidden; if (!p.hidden) $("textarea", p).focus(); return; }
+  const body = {action: a, id};
+  if (a === "text") body.text = $("[data-text]", el).value;
+  if (a === "draft") body.note = ($("[data-note]", el) || {}).value || "";
+  if (await post(body)) { el.querySelectorAll("textarea").forEach(t => t.value = ""); delete sigs[id]; if (a === "drop") toast("Skipped. You can put it back from the Skipped list."); render(); }
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("#work input")) $("#work [data-send]").click(); });
+document.addEventListener("toggle", async e => {
+  const d = e.target; if (!d.matches || !d.matches("[data-desc]") || !d.open || d.dataset.done) return; d.dataset.done = 1;
+  $(".txt", d).textContent = (await (await fetch("/api/job?id=" + q(d.closest("article").dataset.id))).json()).description || "No description.";
+}, true);
+addEventListener("resize", fitPapers);
+refresh(); setInterval(refresh, 2500);
+</script>
+</body>
+</html>

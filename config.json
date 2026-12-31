@@ -1,0 +1,31 @@
+{
+  "_read_me": "brain: 'hybrid' (Claude writes what recruiters read, local Qwen scores), 'claude' (all Claude) or 'ollama' (all local).",
+  "brain": "hybrid",
+  "_data_home": "Where your profile, tracker, resumes and logs are kept. Blank means this folder. Use another drive if the computer is shared.",
+  "data_home": "",
+  "ollama": {
+    "url": "http://127.0.0.1:11434",
+    "fast_model": "qwen3.5:4b-q4_K_M",
+    "smart_model": "qwen3.5:9b-q4_K_M"
+  },
+  "claude": { "command": "claude", "review_model": "sonnet", "brain_model": "sonnet" },
+  "review": { "max_revision_rounds": 2 },
+  "job_search": {
+    "_read_me": "Company boards are the names in their Greenhouse, Lever or Ashby careers links.",
+    "simplify_new_grad": true,
+    "simplify_internships": false,
+    "simplify_categories": ["Software", "AI/ML/Data"],
+    "greenhouse": ["cloudflare"],
+    "lever": ["palantir"],
+    "ashby": ["openai"],
+    "locations": ["united states", "[us]", "usa"],
+    "include_remote": true,
+    "max_age_days": 30,
+    "min_fit_score": 60,
+    "max_jobs_to_score": 40,
+    "skip_if_no_sponsorship": true
+  },
+  "prepare": { "top_n": 5, "with_cover_letter": true },
+  "followup_after_days": 7,
+  "github": { "username": "", "portfolio_repo": "" }
+}

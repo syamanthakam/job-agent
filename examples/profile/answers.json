@@ -1,0 +1,21 @@
+{
+  "_read_me": "Made-up details. standard_answers are used word for word; a model never answers these questions.",
+  "first_name": "Sam",
+  "last_name": "Example",
+  "email": "sam@example.com",
+  "phone": "555-0100",
+  "location_display": "Springfield, USA",
+  "country": "United States",
+  "linkedin_url": "",
+  "github_url": "",
+  "portfolio_url": "",
+  "school": "Example State University",
+  "degree": "Bachelor's Degree",
+  "major": "Computer Science",
+  "graduation_date": "May 2030",
+  "standard_answers": [
+    { "match": ["authorized to work"], "answer": "Yes" },
+    { "match": ["sponsor"], "answer": "Yes" },
+    { "match": ["gender", "race", "veteran", "disab"], "answer": "Prefer not to say" }
+  ]
+}

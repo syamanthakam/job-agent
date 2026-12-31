@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+# Private: your real details, tracker, resumes and logs never belong in git
+/profile/
+/data/
+/outputs/
+/logs/
+*-log.txt
+.env
+.pytest_cache/
